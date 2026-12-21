@@ -1,0 +1,16 @@
+# Godot 4 cache and imported files
+.godot/
+*.translation
+
+# Export output
+/build/
+export_credentials.cfg
+
+# IDEs
+.idea/
+.vscode/
+*.DotSettings.user
+
+# OS
+.DS_Store
+Thumbs.db

@@ -1,0 +1,25 @@
+{
+  "name": "Rogue Factory",
+  "build": {
+    "dockerfile": "Dockerfile",
+    "args": {
+      "GODOT_VERSION": "4.8",
+      "INSTALL_EXPORT_TEMPLATES": "false"
+    }
+  },
+  "remoteUser": "vscode",
+  // Lets tools in the container reach the Godot editor running on your machine (LSP on port 6005).
+  "runArgs": ["--add-host=host.docker.internal:host-gateway"],
+  "customizations": {
+    "jetbrains": {
+      "backend": "Rider"
+    },
+    "vscode": {
+      "extensions": ["geequlim.godot-tools"],
+      "settings": {
+        "godotTools.lsp.serverHost": "host.docker.internal"
+      }
+    }
+  },
+  "postCreateCommand": "godot --headless --import"
+}
