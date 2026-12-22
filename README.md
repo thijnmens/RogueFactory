@@ -2,6 +2,8 @@
 
 A roguelike factory-building game made with Godot 4.8 (GDScript).
 
+What the game is and how to check work against it: [docs/DESIGN.md](docs/DESIGN.md).
+
 ## Setup
 
 1. Install [Docker Desktop](https://www.docker.com/products/docker-desktop/) (or Docker Engine on Linux)
