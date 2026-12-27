@@ -11,7 +11,7 @@ What the game is and how to check work against it: [docs/DESIGN.md](docs/DESIGN.
 2. Download the Godot 4.8 editor for your OS from [godotengine.org/download](https://godotengine.org/download)
    and unzip it. No installer needed. Use the standard (non-.NET) build.
 3. In Rider, open `.devcontainer/devcontainer.json` and choose **Create Dev Container and Mount Sources**.
-   The container has headless Godot 4.8, GUT and gdtoolkit.
+   The container has headless Godot 4.8, GUT, gdtoolkit and the Claude Code CLI.
 4. Open the project folder in the Godot editor to edit scenes and press F5 to play.
 
 The editor runs on your machine; the container is for command-line work. Keep both on the same
@@ -25,6 +25,7 @@ Godot version (`GODOT_VERSION` in `.devcontainer/devcontainer.json`).
 | Lint GDScript | `gdlint scenes test` |
 | Check formatting | `gdformat --check scenes test` |
 | Re-import assets | `godot --headless --import` |
+| Start Claude Code | `claude` (log in once; the login is kept in a Docker volume across rebuilds) |
 
 Tests live in `test/unit/` and use [GUT](https://github.com/bitwes/Gut) 9.7.1 (`addons/gut/`).
 

@@ -10,6 +10,10 @@
   "remoteUser": "vscode",
   // Lets tools in the container reach the Godot editor running on your machine (LSP on port 6005).
   "runArgs": ["--add-host=host.docker.internal:host-gateway"],
+  // Keeps your Claude Code login and settings when the container is rebuilt.
+  "mounts": [
+    "source=roguefactory-claude-config,target=/home/vscode/.claude,type=volume"
+  ],
   "customizations": {
     "jetbrains": {
       "backend": "Rider"

@@ -9,6 +9,7 @@ ARG INSTALL_EXPORT_TEMPLATES=false
 
 RUN apt-get update \
  && apt-get install -y --no-install-recommends unzip wget ca-certificates python3-pip libfontconfig1 \
+      nodejs npm git \
  && rm -rf /var/lib/apt/lists/*
 
 RUN wget -q "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}-stable/Godot_v${GODOT_VERSION}-stable_linux.x86_64.zip" -O /tmp/godot.zip \
@@ -28,3 +29,11 @@ RUN if [ "${INSTALL_EXPORT_TEMPLATES}" = "true" ]; then \
 
 RUN pip install --user --break-system-packages --no-cache-dir "gdtoolkit==4.*"
 ENV PATH="/home/vscode/.local/bin:${PATH}"
+
+# Claude Code CLI, installed for the vscode user so `claude update` works without root.
+# Its settings and login live in ~/.claude, which devcontainer.json keeps in a volume.
+ENV CLAUDE_CONFIG_DIR=/home/vscode/.claude
+RUN npm config set prefix "$HOME/.local" \
+ && npm install -g @anthropic-ai/claude-code \
+ && npm cache clean --force \
+ && mkdir -p "$CLAUDE_CONFIG_DIR"
